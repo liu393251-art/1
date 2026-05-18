@@ -1,0 +1,97 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>农场后台管理</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>农场后台管理端</h1>
+      <p>仅开发者可访问，玩家不可接触</p>
+    </header>
+
+    <section id="loginView" class="card">
+      <h2>登录</h2>
+      <div class="row">
+        <label>管理员邮箱</label>
+        <input id="loginEmail" type="email" />
+      </div>
+      <button id="sendLinkBtn">发送登录链接</button>
+      <button id="refreshSessionBtn">我已登录，刷新状态</button>
+      <div id="loginMsg" class="msg"></div>
+    </section>
+
+    <section id="adminView" class="hidden">
+      <div class="card row between">
+        <div>
+          <h2>控制台</h2>
+          <div id="adminUserLabel" class="muted"></div>
+        </div>
+        <button id="logoutBtn">退出登录</button>
+      </div>
+
+      <div class="card">
+        <h3>货币发放</h3>
+        <div class="row">
+          <label>玩家ID</label>
+          <input id="grantPlayerId" placeholder="例如 PABCD123" />
+        </div>
+        <div class="split">
+          <div class="row">
+            <label>金币</label>
+            <input id="grantCoins" type="number" min="0" value="0" />
+          </div>
+          <div class="row">
+            <label>绿玉</label>
+            <input id="grantJade" type="number" min="0" value="0" />
+          </div>
+        </div>
+        <div class="row">
+          <label>原因备注（可选）</label>
+          <input id="grantReason" placeholder="补偿/活动奖励/人工补发" />
+        </div>
+        <button id="grantBtn">确认发放</button>
+        <div id="grantMsg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <h3>玩家数据查询</h3>
+        <div class="row">
+          <label>玩家ID</label>
+          <input id="queryPlayerId" placeholder="输入玩家ID查询" />
+          <button id="queryBtn">查询</button>
+        </div>
+        <div id="playerInfo" class="panel"></div>
+      </div>
+
+      <div class="card">
+        <h3>发放记录</h3>
+        <div class="row">
+          <label>按玩家ID筛选</label>
+          <input id="searchId" placeholder="留空查看全部" />
+          <button id="searchBtn">搜索</button>
+        </div>
+        <div id="recordList" class="panel"></div>
+      </div>
+
+      <div class="card">
+        <h3>登录说明</h3>
+        <div class="panel">
+          后台使用邮箱魔法链接登录。请使用管理员邮箱接收邮件并点击登录链接。为安全起见，仅管理员邮箱可进入后台。
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-card" id="confirmCard"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../shared/cloud-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

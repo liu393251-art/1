@@ -1,0 +1,165 @@
+﻿:root {
+  --bg: #f5f8ff;
+  --card: #ffffff;
+  --ink: #1e2a3a;
+  --line: rgba(30, 42, 58, 0.15);
+  --accent: #2f7cf6;
+  --ok: #1f9e61;
+  --warn: #de6f2a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(170deg, #eef6ff, #f8fff1);
+  color: var(--ink);
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header {
+  margin-bottom: 10px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 8px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.row.between {
+  justify-content: space-between;
+}
+
+label {
+  min-width: 100px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+button {
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  font-size: 14px;
+}
+
+input {
+  flex: 1;
+  padding: 6px 10px;
+}
+
+button {
+  background: linear-gradient(180deg, #ffffff, #ecf2ff);
+  min-width: 88px;
+  font-weight: 700;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.panel {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  max-height: 260px;
+  overflow: auto;
+  background: #fafcff;
+}
+
+.item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 6px;
+  background: #fff;
+}
+
+.item:last-child {
+  margin-bottom: 0;
+}
+
+.msg {
+  min-height: 20px;
+  color: var(--warn);
+  font-size: 13px;
+}
+
+.msg.ok {
+  color: var(--ok);
+}
+
+.muted {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-card {
+  width: min(92vw, 380px);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 12px;
+}
+
+@media (max-width: 700px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  label {
+    min-width: 72px;
+  }
+}

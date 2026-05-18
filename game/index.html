@@ -1,0 +1,97 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Q萌农场物语</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <h2>玩家登录</h2>
+      <p>本游戏仅授权玩家邮箱登录</p>
+      <div class="row auth-row">
+        <label>玩家邮箱</label>
+        <input id="authEmail" type="email" />
+      </div>
+      <div class="row auth-row">
+        <button id="authSendBtn">发送登录链接</button>
+        <button id="authRefreshBtn">我已登录，刷新状态</button>
+      </div>
+      <div id="authMsg" class="auth-msg"></div>
+    </div>
+  </div>
+
+  <div id="app">
+    <header class="hud">
+      <div class="hud-row">
+        <div class="pill" id="dayLabel">第1天</div>
+        <div class="pill weather" id="weatherLabel">晴天</div>
+        <div class="pill" id="timeLabel">00:00</div>
+      </div>
+      <div class="hud-row">
+        <div class="currency coin" id="coinLabel">金币 0</div>
+        <div class="currency jade" id="jadeLabel">绿玉 0</div>
+      </div>
+      <div class="hud-row compact">
+        <div class="pill" id="sceneLabel">场景: 农场</div>
+        <button class="tiny" id="copyIdBtn">复制ID</button>
+      </div>
+      <div class="hud-row compact">
+        <div class="id-text" id="playerIdLabel">ID: -</div>
+        <button class="tiny" id="logoutBtn">退出</button>
+      </div>
+    </header>
+
+    <main class="play-area">
+      <canvas id="worldCanvas" width="390" height="520"></canvas>
+
+      <div class="onekey-panel" aria-label="一键操作">
+        <button id="btnWaterAll">一键浇水</button>
+        <button id="btnFertilizeAll">一键施肥</button>
+        <button id="btnPestAll">一键除虫</button>
+        <button id="btnPlantAll">一键种植</button>
+        <button id="btnHarvestAll">一键收获</button>
+      </div>
+
+      <div class="action-panel">
+        <button id="btnInteract">交互</button>
+        <button id="btnBackpack">背包</button>
+        <button id="btnTool">切换工具</button>
+        <button id="btnTravel">切换场景</button>
+        <button id="btnSave">存档</button>
+      </div>
+
+      <div id="joystick" class="joystick" aria-label="虚拟摇杆">
+        <div class="joystick-base"></div>
+        <div class="joystick-stick" id="joystickStick"></div>
+      </div>
+    </main>
+
+    <section class="tabs">
+      <div class="tab-buttons">
+        <button data-tab="farm" class="active">农田</button>
+        <button data-tab="animals">养殖</button>
+        <button data-tab="factory">加工</button>
+        <button data-tab="market">超市</button>
+        <button data-tab="explore">探索</button>
+        <button data-tab="tasks">任务</button>
+        <button data-tab="achieve">成就</button>
+        <button data-tab="settings">设置</button>
+      </div>
+      <div class="tab-content" id="tabContent"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../shared/cloud-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

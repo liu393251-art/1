@@ -1,0 +1,368 @@
+﻿:root {
+  --bg-1: #f6ffe8;
+  --bg-2: #d9f6ff;
+  --card: #ffffff;
+  --ink: #2f3d2d;
+  --accent: #ff9f43;
+  --accent-2: #37b36b;
+  --coin: #f4b400;
+  --jade: #18c8a0;
+  --line: rgba(47, 61, 45, 0.2);
+  --danger: #ef5a5a;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top, #ffffff 0%, var(--bg-1) 45%, var(--bg-2) 100%);
+}
+
+#app {
+  max-width: 460px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 8px;
+}
+
+.hud {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(240, 255, 246, 0.9));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.hud-row:last-child {
+  margin-bottom: 0;
+}
+
+.hud-row.compact {
+  font-size: 12px;
+}
+
+.pill {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.weather {
+  background: #f0fbff;
+}
+
+.currency {
+  min-width: 96px;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1px solid var(--line);
+}
+
+.currency.coin {
+  background: linear-gradient(150deg, #fff6d5, #ffe693);
+  color: #8a5b00;
+}
+
+.currency.jade {
+  background: linear-gradient(150deg, #dbfff5, #8ef5db);
+  color: #006e57;
+  box-shadow: 0 0 14px rgba(24, 200, 160, 0.38);
+}
+
+.id-text {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: linear-gradient(180deg, #ffffff, #f0f5ff);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button.tiny {
+  min-height: 32px;
+  min-width: 68px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.play-area {
+  position: relative;
+  border: 2px solid rgba(37, 64, 45, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #b0e6ff 0%, #ddffd1 40%, #e8ffd7 100%);
+}
+
+#worldCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.onekey-panel,
+.action-panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.onekey-panel {
+  right: 6px;
+  top: 8px;
+  width: 96px;
+}
+
+.action-panel {
+  right: 8px;
+  bottom: 8px;
+  width: 90px;
+}
+
+.onekey-panel button,
+.action-panel button {
+  font-size: 12px;
+  padding: 4px;
+}
+
+.joystick {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 104px;
+  height: 104px;
+  touch-action: none;
+}
+
+.joystick-base {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  border: 2px solid rgba(0, 0, 0, 0.18);
+}
+
+.joystick-stick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  margin-top: -24px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #fff, #d8e6ff);
+  border: 2px solid rgba(0, 0, 0, 0.18);
+}
+
+.tabs {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.tab-buttons button {
+  min-height: 36px;
+  border-radius: 10px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.tab-buttons button.active {
+  background: linear-gradient(180deg, #ffda9f, #ffc26e);
+}
+
+.tab-content {
+  min-height: 182px;
+  max-height: 260px;
+  overflow: auto;
+  padding: 6px;
+  font-size: 13px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 6px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+select,
+input,
+textarea {
+  min-height: 38px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 6px;
+  font-size: 13px;
+  background: #fff;
+}
+
+select,
+input {
+  flex: 1;
+  min-width: 90px;
+}
+
+.list {
+  display: grid;
+  gap: 5px;
+}
+
+.item {
+  border: 1px dashed rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 6px;
+  background: #fff;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  background: rgba(17, 35, 25, 0.9);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  z-index: 40;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 50;
+}
+
+.modal-card {
+  width: min(92vw, 360px);
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #f0f4ff;
+}
+
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.auth-card {
+  width: min(92vw, 380px);
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  padding: 12px;
+}
+
+.auth-card h2 {
+  margin: 0 0 8px;
+}
+
+.auth-row {
+  margin-bottom: 10px;
+}
+
+.auth-msg {
+  min-height: 20px;
+  font-size: 13px;
+  color: #c0392b;
+}
+
+@media (max-width: 400px) {
+  .onekey-panel,
+  .action-panel {
+    width: 84px;
+  }
+
+  .onekey-panel button,
+  .action-panel button {
+    font-size: 11px;
+  }
+}
